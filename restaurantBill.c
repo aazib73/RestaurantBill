@@ -50,8 +50,12 @@ int main(int argc, char* argv[]) {
     float tip = (tip_rate / 100) * price;
     float total = price + tax + tip;
 
-    //Print Everything Out and Formatted
-    printf("Meal  | %s\nPrice | $%.2f\nTax   | $%.2f\nTip   | $%.2f\nTotal | $%.2f\n", meal, price, tax, tip, total);
+    // Print Everything but the tip into Stdout
+    printf("Meal  | %s\n", meal);
+    printf("Price | $%.2f\n", price);
+    printf("Tax   | $%.2f\n", tax);
+    fprintf(stderr, "Tip   | $%.2f\n", tip);
+    printf("Total | $%.2f\n", total);
     return 0;
 }
 // End of Program
